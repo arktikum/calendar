@@ -1,0 +1,70 @@
+.agenda {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  padding: 4px 8px;
+  overflow-y: auto;
+}
+
+.day {
+  display: flex;
+  gap: 8px;
+  padding: 8px 0;
+}
+
+.day + .day {
+  border-top: 1px solid var(--calendar-grid-line);
+}
+
+button.heading {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  align-self: flex-start;
+  width: 116px;
+  height: 32px;
+  padding: 0 8px;
+  background: none;
+  border: none;
+  border-radius: var(--calendar-radius);
+  box-shadow: none;
+  color: var(--calendar-text-secondary);
+  font: inherit;
+  font-size: 12px;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+button.heading:hover {
+  background: var(--calendar-selection-bg);
+  box-shadow: none;
+}
+
+.dayNumber {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 26px;
+  border-radius: 13px;
+  color: var(--calendar-text);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.day.today .dayNumber {
+  background: var(--calendar-accent);
+  color: var(--calendar-bg);
+}
+
+.events {
+  flex: 1;
+  min-width: 0;
+}
+
+.time {
+  width: 132px;
+}

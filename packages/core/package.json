@@ -1,0 +1,56 @@
+{
+  "name": "@arktikum/calendar-core",
+  "version": "0.0.1",
+  "description": "Core engine for calendars — a headless, framework-agnostic event calendar library.",
+  "keywords": [
+    "calendar",
+    "event-calendar",
+    "scheduling",
+    "events",
+    "recurring-events",
+    "headless",
+    "framework-agnostic",
+    "typescript",
+    "zero-dependency",
+    "engine"
+  ],
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "url": "https://github.com/arktikum/calendar"
+  },
+  "scripts": {
+    "dev:pckg": "NODE_ENV=development vite build",
+    "build": "nx build:pckg @arktikum/calendar-core",
+    "build:pckg": "NODE_ENV=production vite build",
+    "test": "nx test:pckg @arktikum/calendar-core",
+    "test:pckg": "vitest run",
+    "lint": "eslint . --fix",
+    "lint:check": "eslint ."
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "module": "./dist/index.js",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "typescript": "5.8.3",
+    "vite": "catalog:",
+    "vite-plugin-checker": "catalog:",
+    "vite-plugin-dts": "catalog:",
+    "vitest": "catalog:"
+  }
+}

@@ -1,0 +1,37 @@
+/* Default (light) theme */
+.evc-calendar {
+  /* Surface */
+  --calendar-bg: #ffffff;
+  --calendar-border: #e8e8ea;
+  --calendar-text: #18181b;
+  --calendar-text-secondary: #606066;
+  --calendar-text-muted: #a1a1aa;
+  --calendar-control-bg: #f6f6f7;
+
+  /* Grid */
+  --calendar-grid-line: #ececee;
+  --calendar-weekend-bg: #fafafa;
+  --calendar-today-bg: rgba(99, 102, 241, 0.07);
+  --calendar-now-line: #ef4444;
+  --calendar-hour-height: 48px;
+  --calendar-hours-width: 56px;
+  --calendar-min-day-width: 88px;
+
+  /* Events. Categories have their own colors */
+  --calendar-event-color: #8b5cf6;
+  --calendar-event-active-text: #ffffff;
+
+  /* Selection */
+  --calendar-accent: #8b5cf6;
+  --calendar-selection-bg: rgba(99, 102, 241, 0.08);
+
+  /* Effects */
+  --calendar-shadow: 0 1px 2px rgba(16, 24, 40, 0.05), 0 2px 6px rgba(16, 24, 40, 0.06);
+  --calendar-popover-shadow: 0 2px 6px rgba(16, 24, 40, 0.06), 0 16px 40px rgba(16, 24, 40, 0.16);
+  --calendar-glow: 0 0 0 3px rgba(99, 102, 241, 0.16);
+  --calendar-radius: 6px;
+
+  /* Typography */
+  --calendar-font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --calendar-font-size: 13px;
+}

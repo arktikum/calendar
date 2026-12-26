@@ -1,0 +1,201 @@
+.scroll {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  /* The header and the hours cover the edges */
+  scroll-padding: 100px 0 0 var(--calendar-hours-width);
+}
+
+.grid,
+.header {
+  display: grid;
+  grid-template-columns: var(--calendar-hours-width) minmax(calc(var(--day-count) * var(--calendar-min-day-width)), 1fr);
+}
+
+/* The header stays on the top, and the hours stay on the left */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  grid-column: 1 / -1;
+  background: var(--calendar-bg);
+  border-bottom: 1px solid var(--calendar-border);
+}
+
+.corner {
+  position: sticky;
+  left: 0;
+  z-index: 3;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  box-sizing: border-box;
+  padding: 0 8px 7px 0;
+  background: var(--calendar-bg);
+  color: var(--calendar-text-secondary);
+  font-size: 11px;
+}
+
+.headings {
+  display: flex;
+}
+
+.heading {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-sizing: border-box;
+  min-width: 0;
+  height: 40px;
+  color: var(--calendar-text-secondary);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+button.dayNumber {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 4px;
+  background: none;
+  border: none;
+  border-radius: 13px;
+  box-shadow: none;
+  color: var(--calendar-text);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+}
+
+button.dayNumber:hover {
+  background: var(--calendar-selection-bg);
+  box-shadow: none;
+}
+
+.heading:only-child {
+  justify-content: flex-start;
+  padding-left: 9px;
+}
+
+.heading.today {
+  color: var(--calendar-accent);
+}
+
+.heading.today button.dayNumber {
+  background: var(--calendar-accent);
+  color: var(--calendar-bg);
+}
+
+.allDay {
+  position: relative;
+  min-height: 28px;
+  padding: 2px 0;
+}
+
+.allDayDays {
+  position: absolute;
+  inset: 0;
+  display: flex;
+}
+
+.hours {
+  position: sticky;
+  left: 0;
+  z-index: 3;
+  background: var(--calendar-bg);
+}
+
+.hour {
+  position: relative;
+  box-sizing: border-box;
+  height: var(--calendar-hour-height);
+  padding-right: 8px;
+  color: var(--calendar-text-secondary);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+/* Labels stand against the lines */
+.hour > span {
+  position: relative;
+  top: -7px;
+}
+
+.hour:first-child > span {
+  visibility: hidden;
+}
+
+.columns {
+  display: flex;
+}
+
+.column {
+  position: relative;
+  flex: 1;
+  box-sizing: border-box;
+  min-width: 0;
+  height: calc(24 * var(--calendar-hour-height));
+  border-left: 1px solid var(--calendar-grid-line);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0 calc(var(--calendar-hour-height) - 1px),
+    var(--calendar-grid-line) calc(var(--calendar-hour-height) - 1px) var(--calendar-hour-height)
+  );
+}
+
+.allDayDays > .cell {
+  flex: 1;
+  box-sizing: border-box;
+  min-width: 0;
+  border-left: 1px solid var(--calendar-grid-line);
+}
+
+/* In the day view there is nothing to tell the day from */
+.weekend:not(:only-child) {
+  background-color: var(--calendar-weekend-bg);
+}
+
+.column.today:not(:only-child) {
+  background-color: var(--calendar-today-bg);
+}
+
+/* Leaves some space for creating new events on a busy day */
+.events {
+  position: absolute;
+  inset: 0 10px 0 1px;
+  pointer-events: none;
+}
+
+.events > * {
+  pointer-events: auto;
+}
+
+.now {
+  position: absolute;
+  right: 0;
+  left: 0;
+  z-index: 2;
+  height: 0;
+  border-top: 2px solid var(--calendar-now-line);
+  pointer-events: none;
+  transform: translateY(-1px);
+}
+
+.now::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: -5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--calendar-now-line);
+}

@@ -1,0 +1,93 @@
+import type { CalendarView, IEventInput } from '@arktikum/calendar-core'
+import type { ReactNode } from 'react'
+
+import { createCalendar } from '@arktikum/calendar-core'
+import assert from 'node:assert/strict'
+import { renderToStaticMarkup } from 'react-dom/server'
+import { describe, test } from 'vitest'
+
+import type { CalendarProps } from '@/components/index.ts'
+
+import { Calendar } from '@/components/index.ts'
+
+const EVENTS: IEventInput[] = [
+  {
+    id: 'review',
+    name: 'Design review',
+    categoryId: 'work',
+    startDate: '2026-01-06T10:00',
+    endDate: '2026-01-06T11:00',
+  },
+  { id: 'trip', name: 'Trip', startDate: '2026-01-07', endDate: '2026-01-09' },
+  { id: 'later', name: 'Next year', startDate: '2027-01-06T10:00' },
+]
+
+function render(view: CalendarView, props: Partial<CalendarProps> = {}, children: ReactNode = <Calendar.View />) {
+  const controller = createCalendar({
+    view,
+    date: '2026-01-06',
+    locale: 'en-US',
+    events: EVENTS,
+    categories: [{ id: 'work', title: 'Work', color: '#3b82f6' }],
+  })
+
+  return renderToStaticMarkup(
+    <Calendar
+      controller={controller}
+      {...props}
+    >
+      {children}
+    </Calendar>
+  )
+}
+
+describe('Calendar', () => {
+  test.each(['day', 'week', 'month', 'agenda'] as const)('should show the events of the %s', (view) => {
+    const html = render(view)
+
+    assert.ok(html.includes('Design review'))
+    assert.ok(html.includes('--event-color:#3b82f6'))
+    assert.ok(!html.includes('Next year'))
+    assert.equal(html.includes('Trip'), view !== 'day')
+  })
+
+  test('should tell when there are no events in the agenda', () => {
+    const controller = createCalendar({ view: 'agenda', date: '2026-01-06' })
+    const html = renderToStaticMarkup(
+      <Calendar controller={controller}>
+        <Calendar.View />
+      </Calendar>
+    )
+
+    assert.ok(html.includes('No events'))
+  })
+
+  test('should show the categories and the current dates', () => {
+    const html = render(
+      'month',
+      {},
+      <>
+        <Calendar.Toolbar />
+        <Calendar.Sidebar />
+      </>
+    )
+
+    assert.ok(html.includes('January 2026</h2>'))
+    assert.ok(html.includes('Work</span>'))
+    assert.ok(html.includes('Collapse'))
+  })
+
+  test('should start with a collapsed sidebar', () => {
+    const html = render('month', { defaultSidebarCollapsed: true }, <Calendar.Sidebar />)
+    assert.ok(!html.includes('Work'))
+  })
+
+  test('should replace the components', () => {
+    const html = render('week', {
+      components: { EventContent: ({ occurrence }) => <b>{occurrence.event.name.toUpperCase()}</b> },
+    })
+
+    assert.ok(html.includes('<b>DESIGN REVIEW</b>'))
+    assert.ok(!html.includes('Design review'))
+  })
+})

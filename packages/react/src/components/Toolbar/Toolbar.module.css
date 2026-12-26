@@ -1,0 +1,47 @@
+.toolbar {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+}
+
+.navigation {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.arrow {
+  transform: rotate(90deg);
+}
+
+.arrow.next {
+  transform: rotate(-90deg);
+}
+
+.title {
+  margin: 0 0 0 6px;
+  overflow: hidden;
+  color: var(--calendar-text);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 24px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.actions button.create {
+  gap: 4px;
+  padding-left: 5px;
+}

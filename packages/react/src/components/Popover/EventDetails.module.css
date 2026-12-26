@@ -1,0 +1,77 @@
+.details {
+  padding: 8px 10px 14px 16px;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 2px;
+}
+
+.title {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 2px 6px 8px 0;
+  color: var(--calendar-text);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--event-color);
+}
+
+button.link {
+  height: auto;
+  padding: 0;
+  background: none;
+  border: none;
+  box-shadow: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  white-space: normal;
+  cursor: pointer;
+}
+
+button.link:hover,
+button.link:focus-visible {
+  background: none;
+  box-shadow: none;
+  outline: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.field {
+  display: flex;
+  gap: 8px;
+  padding: 4px 6px 4px 0;
+  color: var(--calendar-text);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.field > svg {
+  flex: none;
+  margin: 1px 0 0 -3px;
+  color: var(--calendar-text-secondary);
+}
+
+.description {
+  max-height: 160px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+}
+
+.field a {
+  color: var(--calendar-accent);
+  text-underline-offset: 3px;
+}

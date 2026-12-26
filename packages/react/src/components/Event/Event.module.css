@@ -1,0 +1,276 @@
+.event {
+  --event-bg: color-mix(in srgb, var(--event-color) 16%, var(--calendar-bg));
+  --event-bg-hover: color-mix(in srgb, var(--event-color) 26%, var(--calendar-bg));
+  --event-text: color-mix(in srgb, var(--event-color) 45%, var(--calendar-text));
+
+  box-sizing: border-box;
+  color: var(--event-text);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  outline: none;
+}
+
+.event:focus-visible {
+  box-shadow: 0 0 0 2px var(--calendar-accent);
+}
+
+.name,
+.time {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.time {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.8;
+}
+
+.active .time {
+  opacity: 0.9;
+}
+
+/* Month view and all-day events */
+.bar {
+  position: absolute;
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  padding: 0 7px;
+  overflow: hidden;
+  border-radius: 5px;
+  font-size: 12px;
+  line-height: 21px;
+  white-space: nowrap;
+  pointer-events: auto;
+}
+
+.bar .name {
+  flex: 0 1 auto;
+}
+
+.bar .time {
+  flex: none;
+  font-size: 11px;
+}
+
+.bar.long {
+  background: var(--event-bg);
+}
+
+.bar.long:hover {
+  background: var(--event-bg-hover);
+}
+
+.bar.short {
+  color: var(--calendar-text);
+}
+
+.bar.short:hover {
+  background: var(--calendar-selection-bg);
+}
+
+.bar.short::before {
+  content: '';
+  flex: none;
+  align-self: center;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--event-color);
+}
+
+/* The name is more important than the time when there isn't enough space */
+@container (max-width: 800px) {
+  .bar.short .time {
+    display: none;
+  }
+}
+
+.bar.continuesBefore {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.bar.continuesAfter {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+/* Time grid. The outline separates events that overlap */
+.block {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-height: 12px;
+  padding: 3px 6px 3px 8px;
+  overflow: hidden;
+  background: var(--event-bg);
+  border-radius: 5px;
+  box-shadow: 0 0 0 1px var(--calendar-bg);
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.block::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 3px;
+  background: var(--event-color);
+}
+
+.block:hover {
+  background: var(--event-bg-hover);
+}
+
+/* Takes as many whole lines as fit above the time */
+.block .name {
+  flex: none;
+  max-height: max(1lh, round(down, 100% - 16px, 1lh));
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.block .time {
+  order: 1;
+  flex: none;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+/* The time wraps to the next line, which is out of sight, when it doesn't fit next to the name */
+.block.compact {
+  flex-flow: row wrap;
+  gap: 0 5px;
+  padding-top: 0;
+  padding-bottom: 0;
+  font-size: 11px;
+  line-height: 1.1;
+}
+
+.block.compact > * {
+  align-content: center;
+  height: 100%;
+  max-height: none;
+}
+
+.block.compact .name {
+  flex: 0 1 auto;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.block.continuesBefore {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+.block.continuesAfter {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+/* Selected or opened in the editor */
+.bar.active,
+.bar.active:hover,
+.block.active,
+.block.active:hover {
+  z-index: 2;
+  background: var(--event-color);
+  box-shadow: var(--calendar-shadow);
+  color: var(--calendar-event-active-text);
+}
+
+.bar.active.short::before {
+  background: var(--calendar-event-active-text);
+}
+
+/* Lists of events */
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 32px;
+  padding: 4px 10px;
+  border-radius: var(--calendar-radius);
+  color: var(--calendar-text);
+}
+
+.row:hover {
+  background: var(--calendar-selection-bg);
+}
+
+.row.active {
+  background: var(--event-bg);
+}
+
+.dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--event-color);
+}
+
+.rowTime {
+  flex: none;
+  color: var(--calendar-text-secondary);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.rowName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rowLocation {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--calendar-text-secondary);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Resizing */
+.handle {
+  position: absolute;
+  z-index: 1;
+}
+
+.bar .handle {
+  top: 0;
+  bottom: 0;
+  width: 7px;
+  cursor: ew-resize;
+}
+
+.bar .handleStart {
+  left: 0;
+}
+
+.bar .handleEnd {
+  right: 0;
+}
+
+.block .handle {
+  left: 0;
+  right: 0;
+  height: 6px;
+  cursor: ns-resize;
+}
+
+.block .handleStart {
+  top: 0;
+}
+
+.block .handleEnd {
+  bottom: 0;
+}

@@ -1,0 +1,108 @@
+.month {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.weekdays {
+  display: flex;
+  flex: none;
+  border-bottom: 1px solid var(--calendar-border);
+}
+
+.weekday {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 10px;
+  overflow: hidden;
+  color: var(--calendar-text-secondary);
+  font-size: 11px;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.weeks {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.week {
+  position: relative;
+  flex: 1 0 0;
+}
+
+.week + .week {
+  border-top: 1px solid var(--calendar-grid-line);
+}
+
+.days {
+  position: absolute;
+  inset: 0;
+  display: flex;
+}
+
+.day {
+  flex: 1;
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 4px;
+}
+
+.day + .day {
+  border-left: 1px solid var(--calendar-grid-line);
+}
+
+.day.weekend {
+  background: var(--calendar-weekend-bg);
+}
+
+.day.today {
+  background: var(--calendar-today-bg);
+}
+
+button.dayNumber {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  background: none;
+  border: none;
+  border-radius: 11px;
+  box-shadow: none;
+  color: var(--calendar-text);
+  font: inherit;
+  font-size: 12px;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.day.outside button.dayNumber {
+  color: var(--calendar-text-muted);
+}
+
+button.dayNumber:hover {
+  background: var(--calendar-selection-bg);
+  box-shadow: none;
+}
+
+.day.today button.dayNumber {
+  background: var(--calendar-accent);
+  color: var(--calendar-bg);
+  font-weight: 600;
+}
+
+.events {
+  position: relative;
+  pointer-events: none;
+}

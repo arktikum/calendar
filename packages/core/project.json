@@ -1,0 +1,4 @@
+{
+  "name": "@arktikum/calendar-core",
+  "root": "packages/core"
+}

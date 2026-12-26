@@ -1,0 +1,74 @@
+{
+  "name": "@arktikum/calendar-react",
+  "version": "0.0.1",
+  "description": "React UI components for calendars — a composable, themeable event calendar library.",
+  "keywords": [
+    "calendar",
+    "event-calendar",
+    "react",
+    "react-component",
+    "react-components",
+    "ui",
+    "ui-components",
+    "scheduling",
+    "events",
+    "recurring-events",
+    "typescript",
+    "themeable",
+    "composable"
+  ],
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "url": "https://github.com/arktikum/calendar"
+  },
+  "scripts": {
+    "dev:pckg": "NODE_ENV=development vite build",
+    "build": "nx build:pckg @arktikum/calendar-react",
+    "build:pckg": "NODE_ENV=production vite build",
+    "test": "nx test:pckg @arktikum/calendar-react",
+    "test:pckg": "vitest run",
+    "lint": "eslint . --fix",
+    "lint:check": "eslint ."
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "module": "./dist/index.js",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "peerDependencies": {
+    "@arktikum/calendar-core": ">=0.0.1",
+    "@arktikum/components-react": ">=0.0.7",
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "devDependencies": {
+    "@arktikum/calendar-core": "workspace:*",
+    "@arktikum/components-react": "catalog:",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "typescript": "5.8.3",
+    "vite": "catalog:",
+    "vite-plugin-checker": "catalog:",
+    "vite-plugin-dts": "catalog:",
+    "vitest": "catalog:"
+  }
+}

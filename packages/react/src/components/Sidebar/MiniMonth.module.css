@@ -1,0 +1,101 @@
+.month {
+  padding: 0 10px 12px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  padding: 0 0 6px 6px;
+}
+
+.title {
+  flex: 1;
+  color: var(--calendar-text);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.arrow {
+  transform: rotate(90deg);
+}
+
+.arrow.next {
+  transform: rotate(-90deg);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  row-gap: 1px;
+  text-align: center;
+}
+
+.weekday {
+  padding-bottom: 4px;
+  color: var(--calendar-text-muted);
+  font-size: 10px;
+  font-weight: 500;
+}
+
+button.day {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 26px;
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  color: var(--calendar-text);
+  font: inherit;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+button.day:hover {
+  background: none;
+  box-shadow: none;
+}
+
+.day > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+}
+
+.day.outside {
+  color: var(--calendar-text-muted);
+}
+
+.day:hover > span {
+  background: var(--calendar-selection-bg);
+}
+
+/* The days that the calendar currently shows */
+button.day.highlighted {
+  background: var(--calendar-selection-bg);
+}
+
+button.day.highlighted:nth-child(7n + 1),
+button.day.first {
+  border-top-left-radius: 13px;
+  border-bottom-left-radius: 13px;
+}
+
+button.day.highlighted:nth-child(7n),
+button.day.last {
+  border-top-right-radius: 13px;
+  border-bottom-right-radius: 13px;
+}
+
+.day.today > span {
+  background: var(--calendar-accent);
+  color: var(--calendar-bg);
+  font-weight: 600;
+}
