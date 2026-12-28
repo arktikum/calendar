@@ -50,6 +50,7 @@ button.heading:hover {
   min-width: 26px;
   height: 26px;
   border-radius: 13px;
+  corner-shape: round;
   color: var(--calendar-text);
   font-size: 15px;
   font-weight: 600;

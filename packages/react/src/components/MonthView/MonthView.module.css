@@ -78,6 +78,7 @@ button.dayNumber {
   background: none;
   border: none;
   border-radius: 11px;
+  corner-shape: round;
   box-shadow: none;
   color: var(--calendar-text);
   font: inherit;
