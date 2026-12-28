@@ -4,7 +4,7 @@ import { IconButton } from '@arktikum/components-react'
 import { EventRow } from '@/components/Event/index.ts'
 import { CloseIcon } from '@/components/icons/index.ts'
 import { useActiveOccurrenceId, useCalendar, useDateFormatter, useOccurrences } from '@/hooks/index.ts'
-import { getEventColor } from '@/utils/event.ts'
+import { getEventColor, isEventMuted } from '@/utils/event.ts'
 
 import styles from './DayEvents.module.css'
 
@@ -50,6 +50,7 @@ export function DayEvents({ day, onClose }: DayEventsProps) {
               occurrence={occurrence}
               day={day}
               color={getEventColor(controller, occurrence.event)}
+              isMuted={isEventMuted(controller, occurrence.event)}
               format={format}
               isActive={occurrence.id === activeId}
               isDraggable

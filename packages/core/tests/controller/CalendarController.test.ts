@@ -145,6 +145,15 @@ describe('CalendarController', () => {
       assert.deepEqual(names(), ['Call', 'Dinner', 'Walk'])
     })
 
+    test('should keep the style of a category until it is changed', () => {
+      calendar.updateCategory('work', { style: 'muted' })
+      calendar.updateCategory('work', { title: 'Done' })
+      assert.equal(calendar.getCategory('work')?.style, 'muted')
+
+      calendar.updateCategory('work', { style: 'colored' })
+      assert.equal(calendar.getCategory('work')?.style, 'colored')
+    })
+
     test('should show events of a removed category', () => {
       calendar.setCategoryHidden('work', true)
       calendar.removeCategory('work')
@@ -161,7 +170,12 @@ describe('CalendarController', () => {
       calendar.setCategoryHidden('work', false)
 
       assert.equal(count, 1)
-      assert.deepEqual(calendar.getCategory('work'), { id: 'work', title: 'Work', color: '#000000' })
+      assert.deepEqual(calendar.getCategory('work'), {
+        id: 'work',
+        title: 'Work',
+        color: '#000000',
+        style: undefined,
+      })
     })
   })
 

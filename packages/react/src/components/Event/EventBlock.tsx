@@ -19,6 +19,7 @@ const MIN_TWO_LINES_MINUTES = 45
 
 export interface EventBlockProps extends ITimeGridSegment {
   color: string
+  isMuted: boolean
   format: DateFormatter
   isActive: boolean
 }
@@ -36,6 +37,7 @@ export const EventBlock = memo(function EventBlock({
   isStart,
   isEnd,
   color,
+  isMuted,
   format,
   isActive,
 }: EventBlockProps) {
@@ -56,6 +58,7 @@ export const EventBlock = memo(function EventBlock({
         isCompact && styles.compact,
         !isStart && styles.continuesBefore,
         !isEnd && styles.continuesAfter,
+        isMuted && styles.muted,
         isActive && styles.active
       )}
       style={{

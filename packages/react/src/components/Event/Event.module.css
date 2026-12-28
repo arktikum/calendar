@@ -1,4 +1,5 @@
 .event {
+  --event-accent: var(--event-color);
   --event-bg: color-mix(in srgb, var(--event-color) 16%, var(--calendar-bg));
   --event-bg-hover: color-mix(in srgb, var(--event-color) 26%, var(--calendar-bg));
   --event-text: color-mix(in srgb, var(--event-color) 45%, var(--calendar-text));
@@ -9,6 +10,20 @@
   user-select: none;
   -webkit-user-select: none;
   outline: none;
+}
+
+/* Without the color of the category, like a finished task in the Gantt */
+.muted {
+  --event-accent: var(--calendar-event-muted-border);
+  --event-bg: var(--calendar-event-muted-bg);
+  --event-bg-hover: var(--calendar-event-muted-bg-hover);
+  --event-text: var(--calendar-event-muted-text);
+}
+
+.muted.long,
+.muted.block {
+  outline: 1px solid var(--event-accent);
+  outline-offset: -1px;
 }
 
 .event:focus-visible {
@@ -66,6 +81,10 @@
   color: var(--calendar-text);
 }
 
+.muted.short {
+  color: var(--calendar-text-secondary);
+}
+
 .bar.short:hover {
   background: var(--calendar-selection-bg);
 }
@@ -77,7 +96,7 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--event-color);
+  background: var(--event-accent);
 }
 
 /* The name is more important than the time when there isn't enough space */
@@ -120,7 +139,7 @@
   bottom: 0;
   left: 0;
   width: 3px;
-  background: var(--event-color);
+  background: var(--event-accent);
 }
 
 .block:hover {
@@ -180,7 +199,7 @@
 .block.active,
 .block.active:hover {
   z-index: 2;
-  background: var(--event-color);
+  background: var(--event-accent);
   box-shadow: var(--calendar-shadow);
   color: var(--calendar-event-active-text);
 }
@@ -200,6 +219,10 @@
   color: var(--calendar-text);
 }
 
+.muted.row {
+  color: var(--calendar-text-secondary);
+}
+
 .row:hover {
   background: var(--calendar-selection-bg);
 }
@@ -213,7 +236,7 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--event-color);
+  background: var(--event-accent);
 }
 
 .rowTime {

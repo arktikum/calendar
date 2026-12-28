@@ -12,7 +12,7 @@ import {
   useOccurrences,
 } from '@/hooks/index.ts'
 import { cx } from '@/utils/classNames.ts'
-import { getEventColor } from '@/utils/event.ts'
+import { getEventColor, isEventMuted } from '@/utils/event.ts'
 
 import styles from './AgendaView.module.css'
 
@@ -55,6 +55,7 @@ export function AgendaView() {
                 occurrence={occurrence}
                 day={day}
                 color={getEventColor(controller, occurrence.event)}
+                isMuted={isEventMuted(controller, occurrence.event)}
                 format={format}
                 isActive={occurrence.id === activeId}
                 timeClassName={styles.time}

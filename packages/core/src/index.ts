@@ -24,7 +24,7 @@ export type {
   OccurrenceId,
 } from './types/index.ts'
 
-export type { CategoryId, IEventCategory, IEventCategoryUpdate } from './types/index.ts'
+export type { CategoryId, CategoryStyle, IEventCategory, IEventCategoryUpdate } from './types/index.ts'
 
 export type { IRecurrence, IRecurrenceInput, RecurrenceFrequency, RecurrenceScope } from './types/index.ts'
 

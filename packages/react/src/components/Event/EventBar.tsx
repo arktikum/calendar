@@ -21,6 +21,7 @@ const BAR_MARGIN = 3
 export interface EventBarProps extends IDayRowSegment {
   dayCount: number
   color: string
+  isMuted: boolean
   format: DateFormatter
   isActive: boolean
 }
@@ -37,6 +38,7 @@ export const EventBar = memo(function EventBar({
   isEnd,
   dayCount,
   color,
+  isMuted,
   format,
   isActive,
 }: EventBarProps) {
@@ -58,6 +60,7 @@ export const EventBar = memo(function EventBar({
         isLong ? styles.long : styles.short,
         !isStart && styles.continuesBefore,
         !isEnd && styles.continuesAfter,
+        isMuted && styles.muted,
         isActive && styles.active
       )}
       style={{

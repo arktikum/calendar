@@ -14,6 +14,7 @@ export interface EventRowProps {
   occurrence: IEventOccurrence
   day: Date
   color: string
+  isMuted: boolean
   format: DateFormatter
   isActive: boolean
   isDraggable?: boolean
@@ -23,13 +24,22 @@ export interface EventRowProps {
 /**
  * An event in a list of events of one day
  */
-export function EventRow({ occurrence, day, color, format, isActive, isDraggable, timeClassName }: EventRowProps) {
+export function EventRow({
+  occurrence,
+  day,
+  color,
+  isMuted,
+  format,
+  isActive,
+  isDraggable,
+  timeClassName,
+}: EventRowProps) {
   const eventProps = useEventProps(occurrence, isDraggable ? { day, minute: null } : undefined)
 
   return (
     <div
       {...eventProps}
-      className={cx(styles.event, styles.row, isActive && styles.active)}
+      className={cx(styles.event, styles.row, isMuted && styles.muted, isActive && styles.active)}
       style={getColorStyle(color)}
     >
       <span className={styles.dot} />

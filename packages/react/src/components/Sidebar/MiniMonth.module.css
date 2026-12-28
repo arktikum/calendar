@@ -38,6 +38,11 @@
 }
 
 button.day {
+  --day-size: 24px;
+  --day-inset: calc((100% - var(--day-size)) / 2);
+
+  position: relative;
+  isolation: isolate;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -48,7 +53,7 @@ button.day {
   border: none;
   border-radius: 0;
   box-shadow: none;
-  color: var(--calendar-text);
+  color: var(--calendar-sidebar-date-text);
   font: inherit;
   font-size: 11px;
   font-variant-numeric: tabular-nums;
@@ -64,8 +69,8 @@ button.day:hover {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 24px;
-  height: 24px;
+  width: var(--day-size);
+  height: var(--day-size);
   border-radius: 50%;
 }
 
@@ -77,21 +82,27 @@ button.day:hover {
   background: var(--calendar-selection-bg);
 }
 
-/* The days that the calendar currently shows */
-button.day.highlighted {
+/* The days that the calendar currently shows. The ends of the range match the circle of a day */
+button.day.highlighted::before {
+  content: '';
+  position: absolute;
+  inset: var(--day-inset) 0;
+  z-index: -1;
   background: var(--calendar-selection-bg);
 }
 
-button.day.highlighted:nth-child(7n + 1),
-button.day.first {
-  border-top-left-radius: 13px;
-  border-bottom-left-radius: 13px;
+button.day.highlighted:nth-child(7n + 1)::before,
+button.day.highlighted.first::before {
+  left: var(--day-inset);
+  border-top-left-radius: calc(var(--day-size) / 2);
+  border-bottom-left-radius: calc(var(--day-size) / 2);
 }
 
-button.day.highlighted:nth-child(7n),
-button.day.last {
-  border-top-right-radius: 13px;
-  border-bottom-right-radius: 13px;
+button.day.highlighted:nth-child(7n)::before,
+button.day.highlighted.last::before {
+  right: var(--day-inset);
+  border-top-right-radius: calc(var(--day-size) / 2);
+  border-bottom-right-radius: calc(var(--day-size) / 2);
 }
 
 .day.today > span {

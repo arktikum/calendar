@@ -32,6 +32,7 @@ export class CategoryStore {
       id,
       title: updates.title ?? category.title,
       color: updates.color ?? category.color,
+      style: updates.style ?? category.style,
     }
     this.categories.set(id, updated)
     return updated

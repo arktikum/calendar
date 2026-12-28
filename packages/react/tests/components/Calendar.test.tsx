@@ -1,4 +1,4 @@
-import type { CalendarView, IEventInput } from '@arktikum/calendar-core'
+import type { CalendarView, CategoryStyle, IEventInput } from '@arktikum/calendar-core'
 import type { ReactNode } from 'react'
 
 import { createCalendar } from '@arktikum/calendar-core'
@@ -49,6 +49,28 @@ describe('Calendar', () => {
     assert.ok(html.includes('--event-color:#3b82f6'))
     assert.ok(!html.includes('Next year'))
     assert.equal(html.includes('Trip'), view !== 'day')
+  })
+
+  test.each(['day', 'week', 'month', 'agenda'] as const)('should mute events of a muted category in the %s', (view) => {
+    const isMuted = (style?: CategoryStyle) =>
+      /class="[^"]*muted/.test(
+        renderToStaticMarkup(
+          <Calendar
+            controller={createCalendar({
+              view,
+              date: '2026-01-06',
+              events: EVENTS,
+              categories: [{ id: 'work', title: 'Work', color: '#3b82f6', style }],
+            })}
+          >
+            <Calendar.View />
+          </Calendar>
+        )
+      )
+
+    assert.equal(isMuted('muted'), true)
+    assert.equal(isMuted('colored'), false)
+    assert.equal(isMuted(), false)
   })
 
   test('should tell when there are no events in the agenda', () => {

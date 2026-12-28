@@ -7,8 +7,8 @@ settings:
 catalogs:
   default:
     '@arktikum/components-react':
-      specifier: 0.0.7
-      version: 0.0.7
+      specifier: 0.0.10
+      version: 0.0.10
     '@arktikum/components-site':
       specifier: 0.0.9
       version: 0.0.9
@@ -106,7 +106,7 @@ importers:
         version: link:../../packages/react
       '@arktikum/components-react':
         specifier: 'catalog:'
-        version: 0.0.7(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+        version: 0.0.10(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@arktikum/components-site':
         specifier: 'catalog:'
         version: 0.0.9(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
@@ -158,7 +158,7 @@ importers:
         version: link:../core
       '@arktikum/components-react':
         specifier: 'catalog:'
-        version: 0.0.7(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+        version: 0.0.10(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@types/node':
         specifier: 'catalog:'
         version: 24.5.0
@@ -192,14 +192,14 @@ importers:
 
 packages:
 
-  '@arktikum/components-react@0.0.6':
-    resolution: {integrity: sha512-sZ9/vlgOrwWV2kqrf88TMgIsRgfyaBcJ1NLaMx7utxQidQ7XpTgHRIDi9NzN7BkHO3fJLcH+FGrFJg6OlREGUQ==}
+  '@arktikum/components-react@0.0.10':
+    resolution: {integrity: sha512-XW++n3Tl5XqREPOcDcugNVl3zI5QfOZWFb4OV5w9+vQDLAJveiHUjKti5hOg13dRF7W4Sg03xufRRnbOTktyFA==}
     peerDependencies:
       react: '>=18.0.0'
       react-dom: '>=18.0.0'
 
-  '@arktikum/components-react@0.0.7':
-    resolution: {integrity: sha512-gexzV9sQjpV8/3P+UpxQD78Y2c3yizWsRmxpRInPEDm/jXEDMxKpNDMv7yKnSBKxaOqQKO/hcOVlLaWWewPntg==}
+  '@arktikum/components-react@0.0.6':
+    resolution: {integrity: sha512-sZ9/vlgOrwWV2kqrf88TMgIsRgfyaBcJ1NLaMx7utxQidQ7XpTgHRIDi9NzN7BkHO3fJLcH+FGrFJg6OlREGUQ==}
     peerDependencies:
       react: '>=18.0.0'
       react-dom: '>=18.0.0'
@@ -3643,12 +3643,12 @@ packages:
 
 snapshots:
 
-  '@arktikum/components-react@0.0.6(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
+  '@arktikum/components-react@0.0.10(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
     dependencies:
       react: 18.3.1
       react-dom: 18.3.1(react@18.3.1)
 
-  '@arktikum/components-react@0.0.7(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
+  '@arktikum/components-react@0.0.6(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
     dependencies:
       react: 18.3.1
       react-dom: 18.3.1(react@18.3.1)

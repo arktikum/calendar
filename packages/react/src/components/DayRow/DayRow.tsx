@@ -8,7 +8,7 @@ import { useInteractionContext } from '@/context/index.ts'
 import { useActiveOccurrenceId, useCalendar, useDateFormatter, useDraft } from '@/hooks/index.ts'
 import { getHiddenEventsAttributes } from '@/utils/anchor.ts'
 import { getDraftOccurrence } from '@/utils/draft.ts'
-import { getEventColor } from '@/utils/event.ts'
+import { getEventColor, isEventMuted } from '@/utils/event.ts'
 
 import styles from './DayRow.module.css'
 
@@ -50,6 +50,7 @@ export function DayRow({ days, occurrences, maxLanes }: DayRowProps) {
           {...segment}
           dayCount={days.length}
           color={getEventColor(controller, segment.occurrence.event)}
+          isMuted={isEventMuted(controller, segment.occurrence.event)}
           format={format}
           isActive={segment.occurrence.id === activeId}
         />

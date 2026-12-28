@@ -8,7 +8,7 @@ import { useInteractionContext } from '@/context/index.ts'
 import { useActiveOccurrenceId, useCalendar, useDateFormatter, useNow } from '@/hooks/index.ts'
 import { cx } from '@/utils/classNames.ts'
 import { isWeekend } from '@/utils/date.ts'
-import { getEventColor } from '@/utils/event.ts'
+import { getEventColor, isEventMuted } from '@/utils/event.ts'
 import { getSlotAttributes } from '@/utils/slots.ts'
 
 import styles from './TimeGridView.module.css'
@@ -41,6 +41,7 @@ export function DayColumn({ day, occurrences }: DayColumnProps) {
             key={segment.occurrence.id}
             {...segment}
             color={getEventColor(controller, segment.occurrence.event)}
+            isMuted={isEventMuted(controller, segment.occurrence.event)}
             format={format}
             isActive={segment.occurrence.id === activeId}
           />

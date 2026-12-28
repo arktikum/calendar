@@ -100,6 +100,12 @@ const calendar = createCalendar({
 calendar.addEvent({ name: 'Daily standup', startDate: '2026-01-14T09:30', categoryId: 'work' })
 ```
 
+Events of a category with `style: 'muted'` are gray with an outline, which suits the ones that are done:
+
+```ts
+calendar.addCategory({ id: 'done', title: 'Done', color: '#8b8b8b', style: 'muted' })
+```
+
 **Settings.** Pass them at the start, or change them later with `calendar.setConfig()`:
 
 ```ts

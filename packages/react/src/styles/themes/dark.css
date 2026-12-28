@@ -8,20 +8,29 @@
   --calendar-text-muted: #63636e;
   --calendar-control-bg: #1c1c21;
 
+  /* Sidebar */
+  --calendar-sidebar-date-text: #dedee2;
+
   /* Grid */
   --calendar-grid-line: #212126;
   --calendar-weekend-bg: rgba(255, 255, 255, 0.02);
-  --calendar-today-bg: rgba(99, 102, 241, 0.12);
+  --calendar-today-bg: rgba(244, 244, 245, 0.06);
   --calendar-now-line: #f87171;
 
+  /* Events */
+  --calendar-event-muted-bg: #232327;
+  --calendar-event-muted-bg-hover: #2f2f34;
+  --calendar-event-muted-border: #666669;
+  --calendar-event-muted-text: #d4d4d8;
+
   /* Selection */
-  --calendar-accent: #a78bfa;
-  --calendar-selection-bg: rgba(99, 102, 241, 0.18);
+  --calendar-accent: #dedee2;
+  --calendar-selection-bg: rgba(244, 244, 245, 0.12);
 
   /* Effects */
   --calendar-shadow: 0 1px 2px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.4);
   --calendar-popover-shadow: 0 2px 8px rgba(0, 0, 0, 0.4), 0 16px 48px rgba(0, 0, 0, 0.6);
-  --calendar-glow: 0 0 0 3px rgba(129, 140, 248, 0.3);
+  --calendar-glow: 0 0 0 3px rgba(244, 244, 245, 0.2);
 
   color-scheme: dark;
 }

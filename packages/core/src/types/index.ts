@@ -9,7 +9,7 @@ export type {
   OccurrenceId,
 } from './calendarEvent.ts'
 
-export type { CategoryId, IEventCategory, IEventCategoryUpdate } from './category.ts'
+export type { CategoryId, CategoryStyle, IEventCategory, IEventCategoryUpdate } from './category.ts'
 
 export type { ICalendarEventMap, IEventChange, IEventEmitter, Unsubscribe } from './events.ts'
 
