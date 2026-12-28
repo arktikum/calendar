@@ -39,6 +39,7 @@ export function createEvent(id: EventId, input: IEventInput): ICalendarEvent {
     description: input.description ?? undefined,
     recurrence: input.recurrence ? createRecurrence(input.recurrence, dates.startDate) : undefined,
     readOnly: input.readOnly ?? false,
+    resizable: input.resizable ?? true,
   }
 }
 
@@ -63,6 +64,7 @@ export function applyUpdates(event: ICalendarEvent, updates: IEventUpdate): ICal
           ? createRecurrence(updates.recurrence, dates.startDate)
           : undefined,
     readOnly: updates.readOnly ?? event.readOnly,
+    resizable: updates.resizable ?? event.resizable,
   }
 }
 

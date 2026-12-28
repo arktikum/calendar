@@ -45,7 +45,7 @@ export const EventBlock = memo(function EventBlock({
   const eventProps = useEventProps(occurrence)
   const Content = components?.EventContent ?? EventContent
 
-  const isResizable = controller.isEditable(occurrence.event)
+  const isResizable = controller.isResizable(occurrence.event)
   const isCompact = endMinute - startMinute < MIN_TWO_LINES_MINUTES
   const toPercent = (minutes: number) => `${(minutes / MINUTES_PER_DAY) * 100}%`
 

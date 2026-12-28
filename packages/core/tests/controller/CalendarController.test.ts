@@ -1,6 +1,6 @@
 import { range, startDays, toLocalString } from '@tests/helpers/events.ts'
 import assert from 'node:assert/strict'
-import { beforeEach, describe, test } from 'vitest'
+import { afterEach, beforeEach, describe, test, vi } from 'vitest'
 
 import type {
   ICalendarEvent,
@@ -11,6 +11,7 @@ import type {
 } from '@/types/index.ts'
 
 import { CalendarController } from '@/controller/index.ts'
+import { bindHistory } from '@/history/index.ts'
 import { parseDate, toDateString } from '@/utils/date.ts'
 
 describe('CalendarController', () => {
@@ -125,6 +126,20 @@ describe('CalendarController', () => {
 
       calendar.setConfig({ editable: false })
       assert.equal(calendar.isEditable(other), false)
+    })
+
+    test('should not let users resize some of the events', () => {
+      const release = calendar.addEvent({ name: 'Release', startDate: '2026-01-05', resizable: false })
+      const holiday = calendar.addEvent({ name: 'Holiday', startDate: '2026-01-05', readOnly: true })
+      const trip = calendar.addEvent({ name: 'Trip', startDate: '2026-01-05' })
+
+      assert.equal(calendar.isEditable(release), true)
+      assert.equal(calendar.isResizable(release), false)
+      assert.equal(calendar.isResizable(holiday), false)
+      assert.equal(calendar.isResizable(trip), true)
+
+      const renamed = calendar.updateEvent(release.id, { name: 'Release 2' })
+      assert.equal(calendar.isResizable(renamed!), false)
     })
   })
 
@@ -328,6 +343,71 @@ describe('CalendarController', () => {
 
       assert.equal(calendar.draft?.event.allDay, false)
       assert.ok(['2026-01-15', '2026-01-16'].includes(toDateString(calendar.draft!.event.startDate)))
+    })
+
+    describe('with all-day events by default', () => {
+      beforeEach(() => {
+        calendar.setConfig({ defaultAllDay: true })
+        vi.useFakeTimers({ now: new Date('2026-01-20T23:30') })
+      })
+
+      afterEach(() => {
+        vi.useRealTimers()
+      })
+
+      test('should take the current day of the calendar', () => {
+        calendar.startDraft()
+
+        const { startDate, endDate, allDay } = calendar.draft!.event
+        assert.equal(allDay, true)
+        assert.equal(toLocalString(startDate), '2026-01-15T00:00')
+        assert.equal(toLocalString(endDate), '2026-01-16T00:00')
+      })
+
+      test('should keep the time when it is set', () => {
+        calendar.startDraft({ startDate: '2026-01-05T10:00' })
+        assert.equal(calendar.draft?.event.allDay, false)
+        assert.equal(toLocalString(calendar.draft!.event.startDate), '2026-01-05T10:00')
+
+        calendar.startDraft({ allDay: false })
+        assert.equal(calendar.draft?.event.allDay, false)
+      })
+    })
+
+    describe('with custom ids', () => {
+      beforeEach(() => {
+        calendar.setConfig({ createEventId: ({ name }) => `${name}.md` })
+      })
+
+      test('should create the id from the saved event', () => {
+        const history = bindHistory(calendar)
+        calendar.startDraft({ startDate: '2026-01-05' })
+        calendar.updateDraft({ name: 'Call' })
+
+        assert.equal(calendar.saveDraft()?.id, 'Call.md')
+
+        history.back()
+        assert.equal(calendar.eventCount, 0)
+        history.forward()
+        assert.equal(calendar.getEvent('Call.md')?.name, 'Call')
+      })
+
+      test('should keep the ids of existing events', () => {
+        const event = calendar.addEvent({ id: 'a', name: 'A', startDate: '2026-01-05' })
+        calendar.startEditing(occurrenceOn('2026-01-05'))
+        calendar.updateDraft({ name: 'B' })
+
+        assert.equal(calendar.saveDraft()?.id, event.id)
+      })
+
+      test('should keep the draft when the id is taken', () => {
+        calendar.addEvent({ id: 'Call.md', name: 'Call', startDate: '2026-01-05' })
+        calendar.startDraft({ name: 'Call', startDate: '2026-01-06' })
+
+        assert.throws(() => calendar.saveDraft(), /already exists/)
+        assert.equal(calendar.draft?.event.name, 'Call')
+        assert.equal(calendar.eventCount, 1)
+      })
     })
 
     test('should be thrown away without changes in the calendar', () => {

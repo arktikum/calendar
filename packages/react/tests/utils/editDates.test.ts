@@ -59,6 +59,17 @@ describe('changeAllDay', () => {
     )
   })
 
+  test('should have the default length when the event is not resizable', () => {
+    assert.deepEqual(
+      changeAllDay(timed('2026-01-05T22:00', '2026-01-06T02:00'), true, config, false),
+      allDay('2026-01-05', '2026-01-06')
+    )
+    assert.deepEqual(
+      changeAllDay(allDay('2026-01-05', '2026-01-08'), false, config, false),
+      timed('2026-01-05T09:00', '2026-01-05T10:00')
+    )
+  })
+
   test('should start in the morning when the event gets a time', () => {
     assert.deepEqual(
       changeAllDay(allDay('2026-01-05', '2026-01-06'), false, config),

@@ -27,6 +27,7 @@ export interface InteractionContextValue extends UseEventDragResult {
   createAt: (e: React.MouseEvent) => void
   /** For recurring events, asks which occurrences to change */
   saveDraft: () => void
+  /** Asks the user first when the event is recurring or the calendar has `confirmRemoval` */
   removeOccurrence: (occurrence: IEventOccurrence) => void
   /** Closes the popovers that don't contain the pressed element */
   closePopoversOutside: (e: Pick<PointerEvent, 'clientX' | 'clientY' | 'target'>) => void
@@ -46,6 +47,7 @@ export function InteractionProvider({ children }: InteractionProviderProps) {
   const [expandedDay, expandDay] = useState<Date | null>(null)
   const pointerRef = useRef<IPoint | null>(null)
   const wasPopoverClosedRef = useRef(false)
+  const isConfirmingRef = useRef(false)
 
   useEffect(() => controller.on('view:changed', () => expandDay(null)), [controller])
 
@@ -70,10 +72,30 @@ export function InteractionProvider({ children }: InteractionProviderProps) {
     [controller, askScope]
   )
 
+  const confirmAndRemove = useCallback(
+    async (occurrence: IEventOccurrence, scope?: RecurrenceScope) => {
+      const { confirmRemoval } = controller.config
+      if (confirmRemoval) {
+        isConfirmingRef.current = true
+        try {
+          if (!(await confirmRemoval(occurrence.event))) return
+        } finally {
+          isConfirmingRef.current = false
+        }
+      }
+
+      // The editor stays open until this moment, so the user can go back to it
+      if (controller.draft?.occurrence?.id === occurrence.id) controller.discardDraft()
+      controller.removeOccurrence(occurrence, scope)
+    },
+    [controller]
+  )
+
   const removeOccurrence = useCallback(
     (occurrence: IEventOccurrence) => {
+      if (isConfirmingRef.current) return
       if (!occurrence.event.recurrence) {
-        controller.removeOccurrence(occurrence)
+        void confirmAndRemove(occurrence)
         return
       }
 
@@ -81,11 +103,11 @@ export function InteractionProvider({ children }: InteractionProviderProps) {
         title: 'Delete recurring event',
         scopes: ALL_SCOPES,
         onAnswer: (scope) => {
-          if (scope) controller.removeOccurrence(occurrence, scope)
+          if (scope) void confirmAndRemove(occurrence, scope)
         },
       })
     },
-    [controller, askScope]
+    [confirmAndRemove, askScope]
   )
 
   const drag = useEventDrag(saveDraft)
@@ -113,7 +135,7 @@ export function InteractionProvider({ children }: InteractionProviderProps) {
       pointerRef.current = { x: clientX, y: clientY }
       wasPopoverClosedRef.current = false
       // The question has to be answered first
-      if (scopeQuestion) return
+      if (scopeQuestion || isConfirmingRef.current) return
 
       const { draft, selectedOccurrence } = controller
       const occurrence = draft ? getDraftOccurrence(draft) : selectedOccurrence

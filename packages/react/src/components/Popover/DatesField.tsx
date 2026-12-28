@@ -10,10 +10,11 @@ import { ValueInput } from './ValueInput.tsx'
 
 export interface DatesFieldProps {
   dates: IEventDates
+  resizable: boolean
   onChange: (dates: IEventDates) => void
 }
 
-export function DatesField({ dates, onChange }: DatesFieldProps) {
+export function DatesField({ dates, resizable, onChange }: DatesFieldProps) {
   const { config } = useCalendarView()
   const { startDate, endDate, allDay } = dates
   const endDay = allDay ? getLastDay(dates) : startOfDay(endDate)
@@ -30,7 +31,7 @@ export function DatesField({ dates, onChange }: DatesFieldProps) {
         <input
           type="checkbox"
           checked={allDay}
-          onChange={(e) => onChange(changeAllDay(dates, e.target.checked, config))}
+          onChange={(e) => onChange(changeAllDay(dates, e.target.checked, config, resizable))}
         />
         All day
       </label>
@@ -53,23 +54,27 @@ export function DatesField({ dates, onChange }: DatesFieldProps) {
         )}
       </div>
 
-      <span className={styles.label}>Ends</span>
-      <div className={styles.row}>
-        <ValueInput
-          type="date"
-          label="End date"
-          value={end.day}
-          onChange={(day) => setEnd({ ...end, day })}
-        />
-        {!allDay && (
-          <ValueInput
-            type="time"
-            label="End time"
-            value={end.time}
-            onChange={(time) => setEnd({ ...end, time })}
-          />
-        )}
-      </div>
+      {resizable && (
+        <>
+          <span className={styles.label}>Ends</span>
+          <div className={styles.row}>
+            <ValueInput
+              type="date"
+              label="End date"
+              value={end.day}
+              onChange={(day) => setEnd({ ...end, day })}
+            />
+            {!allDay && (
+              <ValueInput
+                type="time"
+                label="End time"
+                value={end.time}
+                onChange={(time) => setEnd({ ...end, time })}
+              />
+            )}
+          </div>
+        </>
+      )}
     </>
   )
 }

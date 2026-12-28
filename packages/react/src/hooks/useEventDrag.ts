@@ -120,10 +120,13 @@ export function useEventDrag(saveDraft: (onCancel: () => void) => void): UseEven
   )
 
   const startResize = useCallback(
-    (e: React.PointerEvent, occurrence: IEventOccurrence, edge: EventEdge) =>
+    (e: React.PointerEvent, occurrence: IEventOccurrence, edge: EventEdge) => {
+      if (!controller.isResizable(occurrence.event)) return
+
       startEventDrag(e, occurrence, {
         getDates: (_from, to) => resizeDates(occurrence, edge, to, controller.config),
-      }),
+      })
+    },
     [controller, startEventDrag]
   )
 

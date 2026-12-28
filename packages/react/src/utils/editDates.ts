@@ -26,13 +26,15 @@ export function changeEnd(dates: IEventDates, date: Date): IEventDates {
   return { ...dates, endDate: setMinuteOfDay(addDays(startDate, isNextDay ? 1 : 0), endMinute) }
 }
 
+/** Covers the same days, or only the first one when the event can't have a custom length */
 export function changeAllDay(
   dates: IEventDates,
   allDay: boolean,
-  { defaultDuration }: Pick<ICalendarConfig, 'defaultDuration'>
+  { defaultDuration }: Pick<ICalendarConfig, 'defaultDuration'>,
+  resizable = true
 ): IEventDates {
   const firstDay = startOfDay(dates.startDate)
-  const lastDay = getLastDay(dates)
+  const lastDay = resizable ? getLastDay(dates) : firstDay
   if (allDay) return { startDate: firstDay, endDate: addDays(lastDay, 1), allDay }
 
   return {

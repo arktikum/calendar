@@ -35,6 +35,7 @@ import { EventStore } from '@/core/EventStore.ts'
 import { EventEmitter } from '@/events/EventEmitter.ts'
 import { DEFAULT_CALENDAR_CONFIG } from '@/types/index.ts'
 import { addDays, addMinutes, isDateWithoutTime, parseDate, setMinuteOfDay, startOfDay } from '@/utils/date.ts'
+import { invariant } from '@/utils/invariant.ts'
 
 export class CalendarController {
   private readonly events = new EventEmitter<ICalendarEventMap>()
@@ -190,6 +191,11 @@ export class CalendarController {
     return this._config.editable && !event.readOnly
   }
 
+  /** False when users can't change the length of the event */
+  isResizable(event: ICalendarEvent): boolean {
+    return this.isEditable(event) && event.resizable
+  }
+
   /** Occurrences of all events in the visible categories. All-day events come first */
   getOccurrences(range: ITimeRange): readonly IEventOccurrence[] {
     return this.eventStore
@@ -286,10 +292,13 @@ export class CalendarController {
     this.setSelection(null)
   }
 
-  /** Starts creating an event: in an hour on the current day, unless the date is set */
+  /** Starts creating an event: in an hour or all day on the current day, unless the date is set */
   startDraft(input: Partial<IEventInput> = {}): void {
-    const startDate = input.startDate ?? setMinuteOfDay(this._date, (new Date().getHours() + 1) * 60)
-    const allDay = input.allDay ?? isDateWithoutTime(startDate)
+    const isAllDayByDefault =
+      input.startDate === undefined ? this._config.defaultAllDay : isDateWithoutTime(input.startDate)
+    const allDay = input.allDay ?? isAllDayByDefault
+    const inAnHour = setMinuteOfDay(this._date, (new Date().getHours() + 1) * 60)
+    const startDate = input.startDate ?? (allDay ? this._date : inAnHour)
     const defaultEndDate = allDay ? undefined : addMinutes(parseDate(startDate), this._config.defaultDuration)
     const defaultCategory = this.getCategories().find(({ id }) => !this.isCategoryHidden(id))
 
@@ -324,9 +333,14 @@ export class CalendarController {
     if (!this._draft) return undefined
 
     const { event, occurrence, changes } = this._draft
-    this.discardDraft()
-    if (!occurrence) return this.addEvent(event)
+    if (!occurrence) {
+      // Fails before the draft is discarded, so the user doesn't lose it
+      const id = this.createEventId(event)
+      this.discardDraft()
+      return this.addEvent({ ...event, id })
+    }
 
+    this.discardDraft()
     const hasChanges = Object.keys(changes).length > 0
     return hasChanges ? this.updateOccurrence(occurrence, changes, scope) : this.getEvent(event.id)
   }
@@ -350,6 +364,12 @@ export class CalendarController {
 
   off<K extends keyof ICalendarEventMap>(event: K, handler: (payload: ICalendarEventMap[K]) => void): void {
     this.events.off(event, handler)
+  }
+
+  private createEventId(event: ICalendarEvent): EventId {
+    const id = this._config.createEventId?.(event) ?? event.id
+    invariant(!this.eventStore.get(id), `Event with id "${id}" already exists`)
+    return id
   }
 
   private navigate(view: CalendarView, date: Date): void {

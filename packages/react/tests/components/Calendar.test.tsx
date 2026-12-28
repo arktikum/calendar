@@ -73,6 +73,29 @@ describe('Calendar', () => {
     assert.equal(isMuted(), false)
   })
 
+  test.each([
+    ['week', '2026-01-06T10:00'],
+    ['month', '2026-01-06'],
+  ] as const)('should show resize handles only on resizable events in the %s', (view, startDate) => {
+    const hasHandles = (resizable?: boolean) =>
+      /class="[^"]*handle/.test(
+        renderToStaticMarkup(
+          <Calendar
+            controller={createCalendar({
+              view,
+              date: '2026-01-06',
+              events: [{ name: 'Release', startDate, resizable }],
+            })}
+          >
+            <Calendar.View />
+          </Calendar>
+        )
+      )
+
+    assert.equal(hasHandles(), true)
+    assert.equal(hasHandles(false), false)
+  })
+
   test('should tell when there are no events in the agenda', () => {
     const controller = createCalendar({ view: 'agenda', date: '2026-01-06' })
     const html = renderToStaticMarkup(

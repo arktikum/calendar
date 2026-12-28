@@ -49,6 +49,7 @@ export function EventEditor({ draft }: EventEditorProps) {
       <div className={styles.fields}>
         <DatesField
           dates={event}
+          resizable={event.resizable}
           onChange={({ startDate, endDate, allDay }) => update({ startDate, endDate, allDay })}
         />
 
@@ -108,18 +109,7 @@ export function EventEditor({ draft }: EventEditorProps) {
         />
       </div>
       <div className={styles.footer}>
-        {occurrence ? (
-          <Button
-            onClick={() => {
-              controller.discardDraft()
-              removeOccurrence(occurrence)
-            }}
-          >
-            Delete
-          </Button>
-        ) : (
-          <span />
-        )}
+        {occurrence ? <Button onClick={() => removeOccurrence(occurrence)}>Delete</Button> : <span />}
         <Button onClick={() => controller.discardDraft()}>Cancel</Button>
         <Button
           type="submit"

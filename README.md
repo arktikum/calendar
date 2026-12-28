@@ -118,6 +118,14 @@ const calendar = createCalendar({
 })
 ```
 
+With `defaultAllDay: true`, the "New event" button and the `C` key create all-day events. A click on a time in the day or week view still creates an event at that time.
+
+**Fixed length.** Users can move and edit an event with `resizable: false`, but not make it longer or shorter:
+
+```ts
+calendar.addEvent({ name: 'Release', startDate: '2026-01-20', resizable: false })
+```
+
 **Theme.** Set `data-theme="dark"` on any parent element, or override the variables:
 
 ```css
@@ -157,6 +165,34 @@ calendar.updateOccurrence(occurrence, { name: 'Lunch with guests' }, 'following'
 ```
 
 A changed part becomes an event of its own, so you get `events:updated` for the rest and `events:added` for the new one.
+
+</details>
+
+<details>
+<summary><b>Your own event ids</b></summary>
+
+A new event gets its id when the user saves it, so the id can depend on the name:
+
+```ts
+const calendar = createCalendar({
+  createEventId: (event) => getFreePath(`${event.name}.md`),
+})
+```
+
+The id must not be taken. Otherwise `saveDraft()` throws an error, and the event stays open in the editor. When users change a part of a recurring event, the new event gets a generated id.
+
+</details>
+
+<details>
+<summary><b>Confirm before delete</b></summary>
+
+```ts
+const calendar = createCalendar({
+  confirmRemoval: (event) => showDialog(`Delete "${event.name}"?`),
+})
+```
+
+Return `false`, or a promise of it, to keep the event. For a recurring event, the calendar first asks which ones to delete. The calendar doesn't call `confirmRemoval` when you remove events in code, or for undo and redo. In your own components, call `removeOccurrence` from `useInteractionContext()` to ask the user too.
 
 </details>
 

@@ -28,6 +28,8 @@ export interface ICalendarEvent extends IEventDates {
   readonly recurrence?: IRecurrence
   /** Users can't move, edit or remove a read-only event */
   readonly readOnly: boolean
+  /** When false, users can move and edit the event, but can't change its length */
+  readonly resizable: boolean
 }
 
 /**
@@ -59,6 +61,8 @@ export interface IEventInput {
   description?: string | null
   recurrence?: IRecurrenceInput | null
   readOnly?: boolean
+  /** True by default */
+  resizable?: boolean
 }
 
 /**

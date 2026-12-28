@@ -47,7 +47,7 @@ export const EventBar = memo(function EventBar({
   const Content = components?.EventContent ?? EventContent
 
   const isLong = isLongEvent(occurrence)
-  const isResizable = isLong && controller.isEditable(occurrence.event)
+  const isResizable = isLong && controller.isResizable(occurrence.event)
   const marginLeft = isStart ? BAR_MARGIN : 0
   const marginRight = isEnd ? BAR_MARGIN : 0
 
