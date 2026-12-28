@@ -98,7 +98,7 @@ function Week({ days, month, occurrences, maxLanes }: WeekProps) {
           >
             <button
               type="button"
-              className={styles.dayNumber}
+              className={cx(styles.dayNumber, day.getDate() === 1 && styles.withMonth)}
               aria-label={format.fullDate(day)}
               onClick={() => controller.goToDate(day, 'day')}
             >

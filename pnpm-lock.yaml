@@ -7,8 +7,8 @@ settings:
 catalogs:
   default:
     '@arktikum/components-react':
-      specifier: 0.0.10
-      version: 0.0.10
+      specifier: 0.0.11
+      version: 0.0.11
     '@arktikum/components-site':
       specifier: 0.0.9
       version: 0.0.9
@@ -106,7 +106,7 @@ importers:
         version: link:../../packages/react
       '@arktikum/components-react':
         specifier: 'catalog:'
-        version: 0.0.10(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+        version: 0.0.11(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@arktikum/components-site':
         specifier: 'catalog:'
         version: 0.0.9(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
@@ -158,7 +158,7 @@ importers:
         version: link:../core
       '@arktikum/components-react':
         specifier: 'catalog:'
-        version: 0.0.10(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+        version: 0.0.11(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@types/node':
         specifier: 'catalog:'
         version: 24.5.0
@@ -192,8 +192,8 @@ importers:
 
 packages:
 
-  '@arktikum/components-react@0.0.10':
-    resolution: {integrity: sha512-XW++n3Tl5XqREPOcDcugNVl3zI5QfOZWFb4OV5w9+vQDLAJveiHUjKti5hOg13dRF7W4Sg03xufRRnbOTktyFA==}
+  '@arktikum/components-react@0.0.11':
+    resolution: {integrity: sha512-7FNCjOl4ecap1IQMCADmGlxkC7J9j1kMGpPnVClqGfZoGIxVcD0T7vPqR4GeaxAYVi6eK3zlo6ZNF9kcRoOgwQ==}
     peerDependencies:
       react: '>=18.0.0'
       react-dom: '>=18.0.0'
@@ -3643,7 +3643,7 @@ packages:
 
 snapshots:
 
-  '@arktikum/components-react@0.0.10(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
+  '@arktikum/components-react@0.0.11(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
     dependencies:
       react: 18.3.1
       react-dom: 18.3.1(react@18.3.1)

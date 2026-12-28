@@ -74,7 +74,7 @@ button.dayNumber {
   box-sizing: border-box;
   min-width: 22px;
   height: 22px;
-  padding: 0 6px;
+  padding: 0;
   background: none;
   border: none;
   border-radius: 11px;
@@ -85,6 +85,11 @@ button.dayNumber {
   line-height: 1;
   white-space: nowrap;
   cursor: pointer;
+}
+
+/* The first day of a month is shown together with its name */
+button.dayNumber.withMonth {
+  padding: 0 6px;
 }
 
 .day.outside button.dayNumber {
