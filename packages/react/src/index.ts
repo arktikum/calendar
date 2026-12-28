@@ -36,6 +36,7 @@ export {
   Calendar,
   CategoryList,
   Container,
+  DatesField,
   EventContent,
   EventDetails,
   EventEditor,
@@ -51,6 +52,7 @@ export {
 export type {
   CalendarProps,
   ContainerProps,
+  DatesFieldProps,
   EventContentProps,
   EventDetailsProps,
   EventEditorProps,

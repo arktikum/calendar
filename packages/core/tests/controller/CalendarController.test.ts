@@ -345,6 +345,38 @@ describe('CalendarController', () => {
       assert.ok(['2026-01-15', '2026-01-16'].includes(toDateString(calendar.draft!.event.startDate)))
     })
 
+    test('should trim the name', () => {
+      calendar.setConfig({ createEventId: ({ name }) => `${name}.md` })
+      calendar.startDraft({ name: ' Review ', startDate: '2026-01-05' })
+      const event = calendar.saveDraft()
+      assert.equal(event?.name, 'Review')
+      assert.equal(event?.id, 'Review.md')
+
+      calendar.startEditing(occurrenceOn('2026-01-05'))
+      calendar.updateDraft({ name: ' Demo ' })
+      assert.equal(calendar.saveDraft()?.name, 'Demo')
+    })
+
+    test('should not change the name when only other fields are edited', () => {
+      calendar.addEvent({ id: 'a', name: ' A ', startDate: '2026-01-05' })
+      calendar.startEditing(occurrenceOn('2026-01-05'))
+      calendar.updateDraft({ location: 'Office' })
+
+      assert.equal(calendar.saveDraft()?.name, ' A ')
+    })
+
+    test('should keep the current draft when another one is saved', () => {
+      calendar.addEvent({ id: 'a', name: 'A', startDate: '2026-01-05', recurrence: { frequency: 'daily', count: 2 } })
+      calendar.startEditing(occurrenceOn('2026-01-06'))
+      calendar.updateDraft({ name: 'B' })
+      const { draft } = calendar
+      calendar.startDraft({ name: 'C', startDate: '2026-01-07' })
+      calendar.saveDraft('this', draft)
+
+      assert.deepEqual(names(), ['A', 'B'])
+      assert.equal(calendar.draft?.event.name, 'C')
+    })
+
     describe('with all-day events by default', () => {
       beforeEach(() => {
         calendar.setConfig({ defaultAllDay: true })

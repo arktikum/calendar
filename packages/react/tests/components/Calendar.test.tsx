@@ -8,7 +8,7 @@ import { describe, test } from 'vitest'
 
 import type { CalendarProps } from '@/components/index.ts'
 
-import { Calendar } from '@/components/index.ts'
+import { Calendar, DatesField } from '@/components/index.ts'
 
 const EVENTS: IEventInput[] = [
   {
@@ -125,6 +125,24 @@ describe('Calendar', () => {
   test('should start with a collapsed sidebar', () => {
     const html = render('month', { defaultSidebarCollapsed: true }, <Calendar.Sidebar />)
     assert.ok(!html.includes('Work'))
+  })
+
+  test('should show the date fields outside of the default editor', () => {
+    const dates = { startDate: new Date('2026-01-06T10:00'), endDate: new Date('2026-01-06T11:30'), allDay: false }
+    const fields = (resizable?: boolean) =>
+      render(
+        'week',
+        {},
+        <DatesField
+          dates={dates}
+          resizable={resizable}
+          onChange={() => {}}
+        />
+      )
+
+    assert.ok(fields().includes('value="10:00"'))
+    assert.ok(fields().includes('value="11:30"'))
+    assert.ok(!fields(false).includes('value="11:30"'))
   })
 
   test('should replace the components', () => {

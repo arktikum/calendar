@@ -50,7 +50,7 @@ export function EventEditor({ draft }: EventEditorProps) {
         <DatesField
           dates={event}
           resizable={event.resizable}
-          onChange={({ startDate, endDate, allDay }) => update({ startDate, endDate, allDay })}
+          onChange={update}
         />
 
         <span className={cx(styles.label, styles.labelTop)}>Repeat</span>

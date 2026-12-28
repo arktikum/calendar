@@ -1,6 +1,6 @@
 {
   "name": "@arktikum/calendar-core",
-  "version": "0.0.3",
+  "version": "0.0.4",
   "description": "Core engine for calendars — a headless, framework-agnostic event calendar library.",
   "keywords": [
     "calendar",

@@ -12,6 +12,10 @@
   gap: 8px;
 }
 
+.fields > .fields {
+  grid-column: 1 / -1;
+}
+
 .label {
   color: var(--calendar-text-secondary);
   font-size: 12px;

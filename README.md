@@ -257,7 +257,7 @@ An editor changes the draft. The calendar shows the draft right away, but the ev
 ```tsx
 import type { EventEditorProps } from '@arktikum/calendar-react'
 
-import { useCalendar, useInteractionContext } from '@arktikum/calendar-react'
+import { DatesField, useCalendar, useInteractionContext } from '@arktikum/calendar-react'
 
 function MyEditor({ draft }: EventEditorProps) {
   const calendar = useCalendar()
@@ -268,6 +268,11 @@ function MyEditor({ draft }: EventEditorProps) {
       <input
         value={draft.event.name}
         onChange={(e) => calendar.updateDraft({ name: e.target.value })}
+      />
+      <DatesField
+        dates={draft.event}
+        resizable={draft.event.resizable}
+        onChange={(dates) => calendar.updateDraft(dates)}
       />
       <button onClick={saveDraft}>Save</button>
       <button onClick={() => calendar.discardDraft()}>Cancel</button>

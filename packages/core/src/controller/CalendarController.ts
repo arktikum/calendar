@@ -328,21 +328,23 @@ export class CalendarController {
     this.setDraft({ ...this._draft, event, changes: recurrence ? { ...changes, recurrence } : changes })
   }
 
-  /** The scope matters only when the draft changes a recurring event */
-  saveDraft(scope?: RecurrenceScope): ICalendarEvent | undefined {
-    if (!this._draft) return undefined
+  /**
+   * The scope matters only when the draft changes a recurring event.
+   * Pass the draft when another one could be started while the user was choosing the scope.
+   */
+  saveDraft(scope?: RecurrenceScope, draft = this._draft): ICalendarEvent | undefined {
+    if (!draft) return undefined
 
-    const { event, occurrence, changes } = this._draft
-    if (!occurrence) {
-      // Fails before the draft is discarded, so the user doesn't lose it
-      const id = this.createEventId(event)
-      this.discardDraft()
-      return this.addEvent({ ...event, id })
-    }
+    const { occurrence, changes } = draft
+    const event = { ...draft.event, name: draft.event.name.trim() }
+    // Fails before the draft is discarded, so the user doesn't lose it
+    const id = occurrence ? event.id : this.createEventId(event)
+    if (this._draft === draft) this.discardDraft()
+    if (!occurrence) return this.addEvent({ ...event, id })
 
-    this.discardDraft()
+    const updates = changes.name === undefined ? changes : { ...changes, name: event.name }
     const hasChanges = Object.keys(changes).length > 0
-    return hasChanges ? this.updateOccurrence(occurrence, changes, scope) : this.getEvent(event.id)
+    return hasChanges ? this.updateOccurrence(occurrence, updates, scope) : this.getEvent(id)
   }
 
   discardDraft(): void {

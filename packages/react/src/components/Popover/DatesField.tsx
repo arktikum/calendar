@@ -10,11 +10,13 @@ import { ValueInput } from './ValueInput.tsx'
 
 export interface DatesFieldProps {
   dates: IEventDates
-  resizable: boolean
+  /** When false, the length can't be changed. True by default */
+  resizable?: boolean
   onChange: (dates: IEventDates) => void
 }
 
-export function DatesField({ dates, resizable, onChange }: DatesFieldProps) {
+/** The fields of an event editor for the start, the end and whether the event takes whole days */
+export function DatesField({ dates, resizable = true, onChange }: DatesFieldProps) {
   const { config } = useCalendarView()
   const { startDate, endDate, allDay } = dates
   const endDay = allDay ? getLastDay(dates) : startOfDay(endDate)
@@ -22,16 +24,18 @@ export function DatesField({ dates, resizable, onChange }: DatesFieldProps) {
   const start = { day: toDateString(startDate), time: toTimeString(startDate) }
   const end = { day: toDateString(endDay), time: toTimeString(endDate) }
 
-  const setStart = ({ day, time }: typeof start) => onChange(changeStart(dates, parseDate(`${day}T${time}`)))
-  const setEnd = ({ day, time }: typeof end) => onChange(changeEnd(dates, parseDate(allDay ? day : `${day}T${time}`)))
+  // An event can be passed as the dates, but its other fields must not get into the changes
+  const change = ({ startDate, endDate, allDay }: IEventDates) => onChange({ startDate, endDate, allDay })
+  const setStart = ({ day, time }: typeof start) => change(changeStart(dates, parseDate(`${day}T${time}`)))
+  const setEnd = ({ day, time }: typeof end) => change(changeEnd(dates, parseDate(allDay ? day : `${day}T${time}`)))
 
   return (
-    <>
+    <div className={styles.fields}>
       <label className={styles.checkbox}>
         <input
           type="checkbox"
           checked={allDay}
-          onChange={(e) => onChange(changeAllDay(dates, e.target.checked, config, resizable))}
+          onChange={(e) => change(changeAllDay(dates, e.target.checked, config, resizable))}
         />
         All day
       </label>
@@ -75,7 +79,7 @@ export function DatesField({ dates, resizable, onChange }: DatesFieldProps) {
           </div>
         </>
       )}
-    </>
+    </div>
   )
 }
 

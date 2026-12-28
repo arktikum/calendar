@@ -64,8 +64,9 @@ export function InteractionProvider({ children }: InteractionProviderProps) {
         // The way the event repeats can't be changed for only one occurrence
         scopes: draft.changes.recurrence === undefined ? ALL_SCOPES : ['following', 'all'],
         onAnswer: (scope) => {
-          if (scope) controller.saveDraft(scope)
-          else onCancel?.()
+          // The app could start another draft in the meantime, e.g. from its own toolbar
+          if (scope) controller.saveDraft(scope, draft)
+          else if (controller.draft === draft) onCancel?.()
         },
       })
     },

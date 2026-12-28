@@ -1,3 +1,5 @@
+export type { DatesFieldProps } from './DatesField.tsx'
+export { DatesField } from './DatesField.tsx'
 export type { EventDetailsProps } from './EventDetails.tsx'
 export { EventDetails } from './EventDetails.tsx'
 export type { EventEditorProps } from './EventEditor.tsx'
