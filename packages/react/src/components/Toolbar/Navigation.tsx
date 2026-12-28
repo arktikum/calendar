@@ -1,4 +1,4 @@
-import { Button, ChevronIcon, IconButton } from '@arktikum/components-react'
+import { ChevronIcon, IconButton } from '@arktikum/components-react'
 
 import { useCalendar, useCalendarView, useDateFormatter } from '@/hooks/index.ts'
 import { cx } from '@/utils/classNames.ts'
@@ -15,7 +15,6 @@ export function Navigation() {
 
   return (
     <div className={styles.navigation}>
-      <Button onClick={() => controller.goToToday()}>Today</Button>
       <IconButton
         title="Previous"
         aria-label="Previous"
