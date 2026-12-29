@@ -1,20 +1,20 @@
-/* Default (light) theme */
+/* Default (light) theme. Colors come from the --ark-* tokens of @arktikum/components-react where one fits */
 .evc-calendar {
   /* Surface */
-  --calendar-bg: #ffffff;
-  --calendar-border: #e8e8ea;
-  --calendar-text: #18181b;
-  --calendar-text-secondary: #606066;
-  --calendar-text-muted: #a1a1aa;
-  --calendar-control-bg: #f6f6f7;
+  --calendar-bg: var(--ark-surface);
+  --calendar-border: var(--ark-separator);
+  --calendar-text: var(--ark-text);
+  --calendar-text-secondary: var(--ark-text-secondary);
+  --calendar-text-muted: var(--ark-text-muted);
+  --calendar-control-bg: var(--ark-list-bg);
 
   /* Sidebar */
   --calendar-sidebar-date-text: var(--calendar-text);
 
   /* Grid */
-  --calendar-grid-line: #ececee;
+  --calendar-grid-line: var(--ark-list-border);
   --calendar-weekend-bg: #fafafa;
-  --calendar-today-bg: rgba(24, 24, 27, 0.04);
+  --calendar-today-bg: var(--ark-muted);
   --calendar-now-line: #ef4444;
   --calendar-hour-height: 48px;
   --calendar-hours-width: 56px;
@@ -23,19 +23,19 @@
   /* Events. Categories have their own colors */
   --calendar-event-color: #8b5cf6;
   --calendar-event-active-text: #ffffff;
-  --calendar-event-muted-bg: #eaeaea;
-  --calendar-event-muted-bg-hover: #e0e0e0;
+  --calendar-event-muted-bg: color-mix(in srgb, var(--ark-text) 9%, var(--calendar-bg));
+  --calendar-event-muted-bg-hover: color-mix(in srgb, var(--ark-text) 14%, var(--calendar-bg));
   --calendar-event-muted-border: #888888;
-  --calendar-event-muted-text: #494949;
+  --calendar-event-muted-text: var(--ark-text-secondary);
 
   /* Selection */
-  --calendar-accent: #18181b;
-  --calendar-selection-bg: rgba(24, 24, 27, 0.08);
+  --calendar-accent: var(--ark-text);
+  --calendar-selection-bg: color-mix(in srgb, var(--ark-text) 8%, transparent);
 
   /* Effects */
   --calendar-shadow: 0 1px 2px rgba(16, 24, 40, 0.05), 0 2px 6px rgba(16, 24, 40, 0.06);
   --calendar-popover-shadow: 0 2px 6px rgba(16, 24, 40, 0.06), 0 16px 40px rgba(16, 24, 40, 0.16);
-  --calendar-glow: 0 0 0 3px rgba(24, 24, 27, 0.12);
+  --calendar-glow: 0 0 0 3px color-mix(in srgb, var(--ark-text) 12%, transparent);
   --calendar-radius: 6px;
 
   /* Typography */

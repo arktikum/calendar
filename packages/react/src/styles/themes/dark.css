@@ -1,36 +1,20 @@
-/* Dark theme. Activate by setting `data-theme="dark"` on any ancestor of the Calendar. */
+/* Dark theme. Activate by setting `data-theme="dark"` on any ancestor of the Calendar.
+   The --ark-* tokens switch on their own, so only the rest is here */
 [data-theme='dark'] .evc-calendar {
-  /* Surface */
-  --calendar-bg: #0e0e11;
-  --calendar-border: #26262b;
-  --calendar-text: #f4f4f5;
-  --calendar-text-secondary: #9d9da8;
-  --calendar-text-muted: #63636e;
-  --calendar-control-bg: #1c1c21;
-
-  /* Sidebar */
-  --calendar-sidebar-date-text: #dedee2;
-
   /* Grid */
-  --calendar-grid-line: #212126;
   --calendar-weekend-bg: rgba(255, 255, 255, 0.02);
-  --calendar-today-bg: rgba(244, 244, 245, 0.06);
   --calendar-now-line: #f87171;
 
   /* Events */
-  --calendar-event-muted-bg: #232327;
-  --calendar-event-muted-bg-hover: #2f2f34;
   --calendar-event-muted-border: #666669;
-  --calendar-event-muted-text: #d4d4d8;
 
   /* Selection */
-  --calendar-accent: #dedee2;
-  --calendar-selection-bg: rgba(244, 244, 245, 0.12);
+  --calendar-selection-bg: color-mix(in srgb, var(--ark-text) 12%, transparent);
 
   /* Effects */
   --calendar-shadow: 0 1px 2px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.4);
   --calendar-popover-shadow: 0 2px 8px rgba(0, 0, 0, 0.4), 0 16px 48px rgba(0, 0, 0, 0.6);
-  --calendar-glow: 0 0 0 3px rgba(244, 244, 245, 0.2);
+  --calendar-glow: 0 0 0 3px color-mix(in srgb, var(--ark-text) 20%, transparent);
 
   color-scheme: dark;
 }

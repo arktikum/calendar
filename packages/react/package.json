@@ -1,6 +1,6 @@
 {
   "name": "@arktikum/calendar-react",
-  "version": "0.0.7",
+  "version": "0.0.8",
   "description": "React UI components for calendars — a composable, themeable event calendar library.",
   "keywords": [
     "calendar",
