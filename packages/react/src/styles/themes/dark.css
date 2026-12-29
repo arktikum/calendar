@@ -3,6 +3,7 @@
 [data-theme='dark'] .evc-calendar {
   /* Grid */
   --calendar-weekend-bg: rgba(255, 255, 255, 0.02);
+  --calendar-today-bg: var(--ark-muted);
   --calendar-now-line: #f87171;
 
   /* Events */

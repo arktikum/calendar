@@ -14,7 +14,7 @@
   /* Grid */
   --calendar-grid-line: var(--ark-list-border);
   --calendar-weekend-bg: #fafafa;
-  --calendar-today-bg: var(--ark-muted);
+  --calendar-today-bg: color-mix(in srgb, var(--ark-muted) 45%, transparent);
   --calendar-now-line: #ef4444;
   --calendar-hour-height: 48px;
   --calendar-hours-width: 56px;

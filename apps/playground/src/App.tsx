@@ -2,10 +2,12 @@ import type { ICalendarConfig } from '@arktikum/calendar-core'
 
 import { bindHistory, createCalendar } from '@arktikum/calendar-core'
 import { Calendar } from '@arktikum/calendar-react'
-import { Button, Select } from '@arktikum/components-react'
+import { IconButton, Select, ThemeIcon, TodayIcon } from '@arktikum/components-react'
 import { Body, Favicon, Header, Layout } from '@arktikum/components-site'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 
+import styles from './App.module.css'
+import { HistoryIcon } from './components/HistoryIcon.tsx'
 import { generateMockEvents, MOCK_CATEGORIES } from './data/mockData.ts'
 import { useHistoryShortcuts } from './hooks/useHistoryShortcuts.ts'
 
@@ -45,7 +47,9 @@ export function App() {
     <Layout>
       <Favicon />
       <Header
+        className={styles.header}
         title="Arktikum Calendar"
+        githubLink="https://github.com/arktikum/calendar"
         toolbar={
           <>
             <Select
@@ -72,12 +76,32 @@ export function App() {
               <option value={1}>Monday</option>
               <option value={0}>Sunday</option>
             </Select>
-            <Button onClick={() => updateConfig({ showWeekends: !config.showWeekends })}>
-              {config.showWeekends ? 'Hide weekends' : 'Show weekends'}
-            </Button>
-            <Button onClick={() => history.back()}>Undo</Button>
-            <Button onClick={() => history.forward()}>Redo</Button>
-            <Button onClick={toggleTheme}>{theme === 'light' ? 'Dark' : 'Light'}</Button>
+            <IconButton
+              checked={config.showWeekends}
+              onClick={() => updateConfig({ showWeekends: !config.showWeekends })}
+              title="Show weekends"
+            >
+              <TodayIcon />
+            </IconButton>
+            <IconButton
+              onClick={() => history.back()}
+              title="Undo (Ctrl/Cmd+Z)"
+            >
+              <HistoryIcon variant="undo" />
+            </IconButton>
+            <IconButton
+              onClick={() => history.forward()}
+              title="Redo (Ctrl/Cmd+Shift+Z)"
+            >
+              <HistoryIcon variant="redo" />
+            </IconButton>
+            <IconButton
+              className={styles.themeButton}
+              onClick={toggleTheme}
+              title={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}
+            >
+              <ThemeIcon variant={theme === 'light' ? 'moon' : 'sun'} />
+            </IconButton>
           </>
         }
       />
@@ -85,7 +109,7 @@ export function App() {
         <Calendar controller={calendar}>
           <Calendar.Toolbar />
           <Calendar.Container>
-            <Calendar.Sidebar />
+            <Calendar.Sidebar variant={"island"} />
             <Calendar.View />
           </Calendar.Container>
         </Calendar>

@@ -1,0 +1,8 @@
+/* The toolbar takes the rest of the header, so that its last button can be next to the GitHub link */
+.header > div {
+  flex: 1;
+}
+
+.header .themeButton {
+  margin-left: auto;
+}
